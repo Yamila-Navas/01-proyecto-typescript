@@ -1,0 +1,132 @@
+@use '../utilities/variables' as v;
+
+.mural-container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: start;
+    width: 100%;
+    position: relative;
+}
+
+
+// INFORMACIÓN IZQUIERDA
+.mural-info {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    overflow-y: auto;
+
+    padding: v.$espaciado-xl v.$espaciado-lg;
+
+    display: flex;
+    align-items: center;
+
+    background-color: v.$color-fondo;
+
+    .informacion-contenido {
+        width: 100%;
+        animation: aparecer v.$transicion;
+    }
+
+    h1 {
+        font-size: v.$tamano-titulo;
+        color: v.$color-texto-titulos;
+        margin-bottom: 25px;
+    }
+
+    .descripcion {
+        color: v.$color-texto;
+        line-height: v.$interlineado;
+        margin-bottom: v.$espaciado-md;
+    }
+
+    .fechas {
+        font-size: v.$tamano-texto-secundario;
+        margin-bottom: v.$espaciado-lg;
+    }
+
+    .diario {
+        margin-top: v.$espaciado-lg;
+
+        > h2 {
+            font-size: v.$tamano-subtitulo;
+        }
+    }
+
+    .diario-entry {
+        margin-top: v.$espaciado-md;
+        line-height: v.$interlineado;
+    }
+}
+
+
+// GALERÍA DERECHA
+.mural-galeria {
+    width: 100%;
+}
+
+.mural-viaje {
+    width: 100%;
+    padding: v.$espaciado-sm;
+}
+
+.mural-collage {
+    columns: 2;
+    column-gap: v.$espaciado-sm;
+}
+
+.imagen-entry {
+    width: 100%;
+    margin: 0 0 v.$espaciado-sm;
+
+    break-inside: avoid;
+
+    figcaption {
+        font-size: v.$tamano-texto-pequeno;
+        margin-bottom: v.$espaciado-xs;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+
+// ANIMACIÓN
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+// RESPONSIVE
+@media (max-width: v.$punto-quiebre-movil) {
+
+    .mural-container {
+        grid-template-columns: 1fr;
+    }
+
+    .mural-info {
+        position: sticky;
+        height: auto;
+        min-height: 250px;
+        padding: 30px v.$espaciado-md;
+        z-index: 2;
+    }
+
+    .mural-collage {
+        columns: 1;
+    }
+
+}

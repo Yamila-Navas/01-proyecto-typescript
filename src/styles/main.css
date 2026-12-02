@@ -1,0 +1,104 @@
+.mural-container {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: start;
+  width: 100%;
+  position: relative;
+}
+
+.mural-info {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 60px 40px;
+  display: flex;
+  align-items: center;
+  background-color: #f5f1eb;
+}
+.mural-info .informacion-contenido {
+  width: 100%;
+  animation: aparecer 0.5s ease;
+}
+.mural-info h1 {
+  font-size: 2rem;
+  color: #302721;
+  margin-bottom: 25px;
+}
+.mural-info .descripcion {
+  color: #594a42;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.mural-info .fechas {
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+.mural-info .diario {
+  margin-top: 40px;
+}
+.mural-info .diario > h2 {
+  font-size: 1.8rem;
+}
+.mural-info .diario-entry {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.mural-galeria {
+  width: 100%;
+}
+
+.mural-viaje {
+  width: 100%;
+  padding: 15px;
+}
+
+.mural-collage {
+  columns: 2;
+  column-gap: 15px;
+}
+
+.imagen-entry {
+  width: 100%;
+  margin: 0 0 15px;
+  break-inside: avoid;
+}
+.imagen-entry figcaption {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+.imagen-entry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .mural-container {
+    grid-template-columns: 1fr;
+  }
+  .mural-info {
+    position: sticky;
+    height: auto;
+    min-height: 250px;
+    padding: 30px 20px;
+    z-index: 2;
+  }
+  .mural-collage {
+    columns: 1;
+  }
+}
+
+/*# sourceMappingURL=main.css.map */
