@@ -8,13 +8,15 @@ interface Imagen {
     contenido: string;
 }
 
+type EstadoViaje = "planificado" | "realizado" | "cancelado";
+
 export interface Viaje {
-    id: number;
+    readonly id: number;
     destino: string;
     pais: string;
     fechaDeInicio: Date;
     fechaDeFin: Date;
-    estado: 'planificado' | 'realizado' | 'cancelado';
+    estado: EstadoViaje;
     descripcion?: string;
     
     // Recuerdos del viaje
