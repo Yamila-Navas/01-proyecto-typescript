@@ -1,12 +1,7 @@
 import './styles/main.css';
-
 import { navbar } from './components/navbar';
 import { footer } from './components/footer';
-
-import {
-    muralViajes,
-    inicializarMuralViajes
-} from './pages/mural-viajes';
+import { muralViajes, inicializarMuralViajes } from './pages/mural-viajes';
 
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
@@ -25,5 +20,5 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 </footer>
 `
 
-// Inicializamos el observador después de crear el HTML.
+// Inicializamos el observador después de crear el HTML: Animacion de mi mural de viajes :)
 inicializarMuralViajes();

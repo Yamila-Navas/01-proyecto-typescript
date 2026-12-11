@@ -1,8 +1,8 @@
-import type { Viaje } from '../modules/viaje';
+import type { ViajeRealizado } from '../models/viaje.ts';
 
 
 // Construye la información de un viaje.
-export function generarInformacion(viaje: Viaje): string {
+export function generarInformacion(viaje: ViajeRealizado): string {
     return `
         <article class="informacion-contenido">
 
