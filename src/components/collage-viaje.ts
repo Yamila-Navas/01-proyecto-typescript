@@ -1,8 +1,8 @@
-import type { ViajeRealizado } from '../models/viaje.ts';
+import type { Viaje } from '../models/viaje.ts';
 
 
 // Construye el collage de fotografías de un viaje.
-export function generarCollage(viaje: ViajeRealizado, index: number): string {
+export function generarCollage(viaje: Viaje, index: number): string {
     return `
         <section 
             class="mural-viaje"

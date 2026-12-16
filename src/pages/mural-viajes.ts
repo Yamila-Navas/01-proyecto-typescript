@@ -1,21 +1,17 @@
-import { viajesRealizados } from '../utils/registrar-viajes';
-import { validarViajeRealizado } from '../utils/validar-viajes';
-import type { ViajeRealizado } from '../models/viaje.ts';
+import { viajes } from '../utils/registrar-viajes';
+import {filtrarViajesMural} from '../utils/obtenerViajes.ts'
+import type { Viaje } from '../models/viaje.ts';
 import { generarInformacion } from '../components/informacion-viaje';
 import { generarCollage } from '../components/collage-viaje';
 
-
-
-/// voy a filtrar solo los que tienen imagenes para mostrar en el muro, tambien lo valido
-const viajesRealizadosFiltrados: ViajeRealizado[] = viajesRealizados.filter(
-    viaje => viaje.imagenes !== undefined && viaje.imagenes.length > 0 && validarViajeRealizado(viaje)
-);
+/// voy a traer los que puedo mostrar en el mural
+const viajesMural: Viaje[] = filtrarViajesMural(viajes)
 
 
 // Construye el mural completo.
 export function muralViajes(): string {
 
-    if (viajesRealizadosFiltrados.length === 0) {
+    if (viajesMural.length === 0) {
         return `
             <div class="mural-vacio">
                 <p>Todavía no hay viajes realizados.</p>
@@ -27,12 +23,12 @@ export function muralViajes(): string {
         <section class="mural-container">
 
             <aside class="mural-info">
-                ${generarInformacion(viajesRealizadosFiltrados[0])}
+                ${generarInformacion(viajesMural[0])}
             </aside>
 
             <div class="mural-galeria">
 
-                ${viajesRealizadosFiltrados.map((viaje, index) =>
+                ${viajesMural.map((viaje, index) =>
                     generarCollage(viaje, index)
                 ).join('')}
 
@@ -62,7 +58,7 @@ export function inicializarMuralViajes(): void {
                 (entry.target as HTMLElement).dataset.viajeIndex
             );
 
-            const viaje = viajesRealizadosFiltrados[index];
+            const viaje = viajesMural[index];
 
             if (!viaje) return;
 

@@ -1,6 +1,6 @@
-import type { EstadoViaje, ViajePlanificado, ViajeRealizado } from '../models/viaje.ts'
+import type { Viaje } from '../models/viaje.ts'
 
-export const viajesPlanificados: ViajePlanificado[] = [
+export const viajes: Viaje[] = [
   {
     id: 1,
     destino: 'París',
@@ -25,7 +25,7 @@ export const viajesPlanificados: ViajePlanificado[] = [
   },
 
   {
-    id: 4,
+    id: 2,
     destino: 'Roma',
     pais: 'Italia',
     fechaDeInicio: new Date('2024-09-10'),
@@ -34,7 +34,7 @@ export const viajesPlanificados: ViajePlanificado[] = [
     descripcion: 'Recorrido por el Coliseo y la Ciudad del Vaticano.'
   },
   {
-    id: 5,
+    id: 3,
     destino: 'Sídney',
     pais: 'Australia',
     fechaDeInicio: new Date('2024-10-01'),
@@ -54,13 +54,9 @@ export const viajesPlanificados: ViajePlanificado[] = [
       }
     ],
     presupuesto: 3000
-  }
-]
-
-
-export const viajesRealizados: ViajeRealizado[] = [
-    {
-    id: 2,
+  },
+  {
+    id: 4,
     destino: 'Tokio',
     pais: 'Japón',
     fechaDeInicio: new Date('2024-07-15'),
@@ -101,7 +97,7 @@ export const viajesRealizados: ViajeRealizado[] = [
     ]
   },
   {
-    id: 3,
+    id: 5,
     destino: 'Nueva York',
     pais: 'Estados Unidos',
     fechaDeInicio: new Date('2024-08-05'),
@@ -147,10 +143,11 @@ export const viajesRealizados: ViajeRealizado[] = [
   }
 ]
 
-/// Devuelve los viajes de la colección que coinciden con el estado indicado
-export function filtrarViajesPorEstado(
-  viajes: ViajePlanificado[] | ViajeRealizado[],
-  estado: EstadoViaje
-): (ViajePlanificado | ViajeRealizado)[] {
-  return viajes.filter((viaje) => viaje.estado === estado);
+/// Registra un viaje
+export function registrarViaje (viaje: Viaje):boolean {
+  if (viaje) {
+    viajes.push(viaje)
+    return true
+  } 
+  return false
 }

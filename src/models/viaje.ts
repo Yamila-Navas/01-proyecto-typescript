@@ -1,4 +1,4 @@
-export interface EntradaDeDiarioViaje {
+export interface EntradaDiarioViaje {
     readonly fecha: Date;
     contenido: string;
 }
@@ -22,20 +22,26 @@ export interface Viaje {
     pais: string;
     fechaDeInicio: Date;
     fechaDeFin: Date;
-    estado: EstadoViaje;
     descripcion?: string;
-}
-
-export interface ViajePlanificado extends Viaje {
+    estado: EstadoViaje;
+    
     links?: LinkViaje[];
     presupuesto?: number;
-}
-
-export interface ViajeRealizado extends Viaje {
-    diario?: EntradaDeDiarioViaje[];
+    diario?: EntradaDiarioViaje[];
     imagenes?: ImagenViaje[];
 }
 
-export interface ViajeCancelado extends Viaje {
-    motivoCancelacion?: string;
-}
+// no necesito esto para lo que quiero hacer
+// export interface ViajePlanificado extends Viaje {
+//     links?: LinkViaje[];
+//     presupuesto?: number;
+// }
+
+// export interface ViajeRealizado extends Viaje {
+//     diario?: EntradaDeDiarioViaje[];
+//     imagenes?: ImagenViaje[];
+// }
+
+// export interface ViajeCancelado extends Viaje {
+//     motivoCancelacion?: string;
+// }
